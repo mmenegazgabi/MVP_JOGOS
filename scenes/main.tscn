@@ -1,0 +1,245 @@
+[gd_scene load_steps=30 format=3 uid="uid://bmain0000001"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/victory.tscn" id="3_victory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="4_gameover"]
+[ext_resource type="PackedScene" path="res://scenes/items/jewel.tscn" id="5_jewel"]
+[ext_resource type="PackedScene" path="res://scenes/items/apple.tscn" id="6_apple"]
+[ext_resource type="PackedScene" path="res://scenes/items/potion.tscn" id="7_potion"]
+[ext_resource type="PackedScene" path="res://scenes/items/flower.tscn" id="8_flower"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/squirrel.tscn" id="9_squirrel"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/frog.tscn" id="10_frog"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mirror.tscn" id="11_mirror"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/dunga.tscn" id="12_dunga"]
+
+[sub_resource type="PlaceholderTexture2D" id="tex_floor1"]
+size = Vector2(1500, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_floor1"]
+size = Vector2(1500, 40)
+
+[sub_resource type="PlaceholderTexture2D" id="tex_floor2"]
+size = Vector2(1400, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_floor2"]
+size = Vector2(1400, 40)
+
+[sub_resource type="PlaceholderTexture2D" id="tex_plat_small"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="shape_plat_small"]
+size = Vector2(120, 20)
+
+[sub_resource type="PlaceholderTexture2D" id="tex_plat_med"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="shape_plat_med"]
+size = Vector2(160, 20)
+
+[sub_resource type="PlaceholderTexture2D" id="tex_plat_island"]
+size = Vector2(80, 20)
+
+[sub_resource type="RectangleShape2D" id="shape_plat_island"]
+size = Vector2(80, 20)
+
+[sub_resource type="PlaceholderTexture2D" id="tex_ceiling"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="shape_ceiling"]
+size = Vector2(140, 20)
+
+[sub_resource type="PlaceholderTexture2D" id="tex_pedestal"]
+size = Vector2(80, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_pedestal"]
+size = Vector2(80, 40)
+
+[sub_resource type="PlaceholderTexture2D" id="tex_bg"]
+size = Vector2(4000, 720)
+
+[node name="Main" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.6, 0.78, 0.85, 1)
+position = Vector2(1500, 180)
+texture = SubResource("tex_bg")
+
+[node name="Level1" type="Node2D" parent="."]
+
+[node name="Floor1" type="StaticBody2D" parent="Level1"]
+position = Vector2(700, 340)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor1"]
+modulate = Color(0.45, 0.28, 0.1, 1)
+texture = SubResource("tex_floor1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor1"]
+shape = SubResource("shape_floor1")
+
+[node name="Floor2" type="StaticBody2D" parent="Level1"]
+position = Vector2(2400, 340)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor2"]
+modulate = Color(0.45, 0.28, 0.1, 1)
+texture = SubResource("tex_floor2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor2"]
+shape = SubResource("shape_floor2")
+
+[node name="PlatTutorial" type="StaticBody2D" parent="Level1"]
+position = Vector2(400, 250)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatTutorial"]
+modulate = Color(0.3, 0.65, 0.3, 1)
+texture = SubResource("tex_plat_small")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatTutorial"]
+shape = SubResource("shape_plat_small")
+
+[node name="PlatApple" type="StaticBody2D" parent="Level1"]
+position = Vector2(950, 230)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatApple"]
+modulate = Color(0.3, 0.65, 0.3, 1)
+texture = SubResource("tex_plat_small")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatApple"]
+shape = SubResource("shape_plat_small")
+
+[node name="PlatIsland1" type="StaticBody2D" parent="Level1"]
+position = Vector2(1525, 290)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatIsland1"]
+modulate = Color(0.3, 0.65, 0.3, 1)
+texture = SubResource("tex_plat_island")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatIsland1"]
+shape = SubResource("shape_plat_island")
+
+[node name="PlatIsland2" type="StaticBody2D" parent="Level1"]
+position = Vector2(1625, 280)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatIsland2"]
+modulate = Color(0.3, 0.65, 0.3, 1)
+texture = SubResource("tex_plat_island")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatIsland2"]
+shape = SubResource("shape_plat_island")
+
+[node name="Ceiling" type="StaticBody2D" parent="Level1"]
+position = Vector2(1900, 250)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Ceiling"]
+modulate = Color(0.4, 0.25, 0.15, 1)
+texture = SubResource("tex_ceiling")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Ceiling"]
+shape = SubResource("shape_ceiling")
+
+[node name="PlatFrog" type="StaticBody2D" parent="Level1"]
+position = Vector2(2250, 240)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatFrog"]
+modulate = Color(0.3, 0.65, 0.3, 1)
+texture = SubResource("tex_plat_med")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatFrog"]
+shape = SubResource("shape_plat_med")
+
+[node name="Pedestal" type="StaticBody2D" parent="Level1"]
+position = Vector2(2600, 300)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Pedestal"]
+modulate = Color(0.5, 0.5, 0.55, 1)
+texture = SubResource("tex_pedestal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Pedestal"]
+shape = SubResource("shape_pedestal")
+
+[node name="Jewels" type="Node2D" parent="Level1"]
+
+[node name="Jewel1" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(200, 290)
+
+[node name="Jewel2" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(400, 220)
+
+[node name="Jewel3" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(600, 290)
+
+[node name="Jewel4" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(1200, 290)
+
+[node name="Jewel5" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(1525, 260)
+
+[node name="Jewel6" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(1750, 290)
+
+[node name="Jewel7" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(2100, 290)
+
+[node name="Jewel8" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(2250, 210)
+
+[node name="Jewel9" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(2800, 290)
+
+[node name="Jewel10" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+position = Vector2(2950, 290)
+
+[node name="PowerUps" type="Node2D" parent="Level1"]
+
+[node name="Apple" parent="Level1/PowerUps" instance=ExtResource("6_apple")]
+position = Vector2(950, 200)
+
+[node name="Potion" parent="Level1/PowerUps" instance=ExtResource("7_potion")]
+position = Vector2(1900, 290)
+
+[node name="Flower" parent="Level1/PowerUps" instance=ExtResource("8_flower")]
+position = Vector2(2600, 270)
+
+[node name="Enemies" type="Node2D" parent="Level1"]
+
+[node name="Squirrel1" parent="Level1/Enemies" instance=ExtResource("9_squirrel")]
+position = Vector2(1100, 300)
+
+[node name="Squirrel2" parent="Level1/Enemies" instance=ExtResource("9_squirrel")]
+position = Vector2(2000, 300)
+
+[node name="Frog1" parent="Level1/Enemies" instance=ExtResource("10_frog")]
+position = Vector2(2300, 300)
+
+[node name="Mirror1" parent="Level1/Enemies" instance=ExtResource("11_mirror")]
+position = Vector2(2800, 295)
+
+[node name="Dunga" parent="Level1" instance=ExtResource("12_dunga")]
+position = Vector2(3050, 295)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(50, 280)
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="Victory" parent="." instance=ExtResource("3_victory")]
+
+[node name="GameOver" parent="." instance=ExtResource("4_gameover")]

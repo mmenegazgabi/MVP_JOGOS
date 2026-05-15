@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjewel0000001"]
+
+[ext_resource type="Script" path="res://scenes/items/jewel.gd" id="1_jewel"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jewel"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jewel"]
+size = Vector2(16, 16)
+
+[node name="Jewel" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_jewel")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0, 0.74902, 1, 1)
+texture = SubResource("PlaceholderTexture2D_jewel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jewel")

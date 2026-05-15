@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bsquirrel0001"]
+
+[ext_resource type="Script" path="res://scenes/enemies/squirrel.gd" id="1_squirrel"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_squirrel"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_squirrel"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stomp"]
+size = Vector2(20, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(24, 18)
+
+[node name="Squirrel" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_squirrel")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.545098, 0.270588, 0.0745098, 1)
+texture = SubResource("PlaceholderTexture2D_squirrel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_squirrel")
+
+[node name="StompArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_stomp")
+
+[node name="BodyArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea"]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="EdgeRay" type="RayCast2D" parent="."]
+position = Vector2(12, 0)
+target_position = Vector2(0, 30)

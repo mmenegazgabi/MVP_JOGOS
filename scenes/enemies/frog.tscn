@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bfrog0000001"]
+
+[ext_resource type="Script" path="res://scenes/enemies/frog.gd" id="1_frog"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_frog"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frog"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frog_stomp"]
+size = Vector2(24, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frog_body"]
+size = Vector2(28, 22)
+
+[node name="Frog" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_frog")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.133333, 0.545098, 0.133333, 1)
+texture = SubResource("PlaceholderTexture2D_frog")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_frog")
+
+[node name="StompArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea"]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_frog_stomp")
+
+[node name="BodyArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea"]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_frog_body")
+
+[node name="IdleTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true

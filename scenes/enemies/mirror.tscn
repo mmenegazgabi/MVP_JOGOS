@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmirror00001"]
+
+[ext_resource type="Script" path="res://scenes/enemies/mirror.gd" id="1_mirror"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mirror"]
+size = Vector2(24, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mirror"]
+size = Vector2(24, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mirror_reflect"]
+size = Vector2(28, 44)
+
+[node name="Mirror" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_mirror")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.752941, 0.752941, 0.752941, 1)
+texture = SubResource("PlaceholderTexture2D_mirror")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mirror")
+
+[node name="BodyArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea"]
+shape = SubResource("RectangleShape2D_mirror")
+
+[node name="ReflectArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReflectArea"]
+shape = SubResource("RectangleShape2D_mirror_reflect")
