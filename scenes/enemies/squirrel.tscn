@@ -1,9 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://bsquirrel0001"]
 
 [ext_resource type="Script" path="res://scenes/enemies/squirrel.gd" id="1_squirrel"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_squirrel"]
-size = Vector2(24, 24)
+[ext_resource type="Texture2D" path="res://assets/enemies/squirrel.png" id="2_squirrel_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_squirrel"]
 size = Vector2(24, 24)
@@ -20,8 +18,10 @@ collision_mask = 1
 script = ExtResource("1_squirrel")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.545098, 0.270588, 0.0745098, 1)
-texture = SubResource("PlaceholderTexture2D_squirrel")
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_squirrel_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_squirrel")

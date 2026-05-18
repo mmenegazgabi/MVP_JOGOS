@@ -1,9 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://bflower00001"]
+[gd_scene load_steps=3 format=3 uid="uid://bflower00001"]
 
 [ext_resource type="Script" path="res://scenes/items/flower.gd" id="1_flower"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_flower"]
-size = Vector2(20, 20)
+[ext_resource type="Texture2D" path="res://assets/items/flower.png" id="2_flower_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flower"]
 size = Vector2(20, 20)
@@ -14,8 +12,8 @@ collision_mask = 2
 script = ExtResource("1_flower")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(1, 0.411765, 0.705882, 1)
-texture = SubResource("PlaceholderTexture2D_flower")
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_flower_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_flower")

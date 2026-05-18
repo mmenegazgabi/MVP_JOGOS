@@ -1,9 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://bapple000001"]
+[gd_scene load_steps=3 format=3 uid="uid://bapple000001"]
 
 [ext_resource type="Script" path="res://scenes/items/apple.gd" id="1_apple"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_apple"]
-size = Vector2(20, 20)
+[ext_resource type="Texture2D" path="res://assets/items/apple.png" id="2_apple_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_apple"]
 size = Vector2(20, 20)
@@ -14,8 +12,8 @@ collision_mask = 2
 script = ExtResource("1_apple")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(1, 0, 0, 1)
-texture = SubResource("PlaceholderTexture2D_apple")
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_apple_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_apple")

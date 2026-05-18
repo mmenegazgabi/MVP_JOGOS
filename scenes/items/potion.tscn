@@ -1,9 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://bpotion00001"]
+[gd_scene load_steps=3 format=3 uid="uid://bpotion00001"]
 
 [ext_resource type="Script" path="res://scenes/items/potion.gd" id="1_potion"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_potion"]
-size = Vector2(20, 20)
+[ext_resource type="Texture2D" path="res://assets/items/potion.png" id="2_potion_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_potion"]
 size = Vector2(20, 20)
@@ -14,8 +12,8 @@ collision_mask = 2
 script = ExtResource("1_potion")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.486275, 0.988235, 0, 1)
-texture = SubResource("PlaceholderTexture2D_potion")
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_potion_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_potion")

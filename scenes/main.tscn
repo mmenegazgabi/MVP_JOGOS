@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bmain0000001"]
+[gd_scene load_steps=21 format=3 uid="uid://bmain0000001"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
@@ -12,58 +12,40 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/frog.tscn" id="10_frog"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/mirror.tscn" id="11_mirror"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/dunga.tscn" id="12_dunga"]
-
-[sub_resource type="PlaceholderTexture2D" id="tex_floor1"]
-size = Vector2(1500, 40)
+[ext_resource type="Texture2D" path="res://assets/tiles/grass.png" id="13_grass"]
+[ext_resource type="Texture2D" path="res://assets/tiles/dirt.png" id="14_dirt"]
+[ext_resource type="Texture2D" path="res://assets/background/forest.png" id="15_bg"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
 size = Vector2(1500, 40)
 
-[sub_resource type="PlaceholderTexture2D" id="tex_floor2"]
-size = Vector2(1400, 40)
-
 [sub_resource type="RectangleShape2D" id="shape_floor2"]
 size = Vector2(1400, 40)
-
-[sub_resource type="PlaceholderTexture2D" id="tex_plat_small"]
-size = Vector2(120, 20)
 
 [sub_resource type="RectangleShape2D" id="shape_plat_small"]
 size = Vector2(120, 20)
 
-[sub_resource type="PlaceholderTexture2D" id="tex_plat_med"]
-size = Vector2(160, 20)
-
 [sub_resource type="RectangleShape2D" id="shape_plat_med"]
 size = Vector2(160, 20)
-
-[sub_resource type="PlaceholderTexture2D" id="tex_plat_island"]
-size = Vector2(80, 20)
 
 [sub_resource type="RectangleShape2D" id="shape_plat_island"]
 size = Vector2(80, 20)
 
-[sub_resource type="PlaceholderTexture2D" id="tex_ceiling"]
-size = Vector2(140, 20)
-
 [sub_resource type="RectangleShape2D" id="shape_ceiling"]
 size = Vector2(140, 20)
-
-[sub_resource type="PlaceholderTexture2D" id="tex_pedestal"]
-size = Vector2(80, 40)
 
 [sub_resource type="RectangleShape2D" id="shape_pedestal"]
 size = Vector2(80, 40)
 
-[sub_resource type="PlaceholderTexture2D" id="tex_bg"]
-size = Vector2(4000, 720)
-
 [node name="Main" type="Node2D"]
 
 [node name="Background" type="Sprite2D" parent="."]
-modulate = Color(0.6, 0.78, 0.85, 1)
+texture_repeat = 2
 position = Vector2(1500, 180)
-texture = SubResource("tex_bg")
+scale = Vector2(2, 2.5)
+texture = ExtResource("15_bg")
+region_enabled = true
+region_rect = Rect2(0, 0, 2000, 300)
 
 [node name="Level1" type="Node2D" parent="."]
 
@@ -73,8 +55,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/Floor1"]
-modulate = Color(0.45, 0.28, 0.1, 1)
-texture = SubResource("tex_floor1")
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-750, -20, 1500, 40)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor1"]
 shape = SubResource("shape_floor1")
@@ -85,8 +69,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/Floor2"]
-modulate = Color(0.45, 0.28, 0.1, 1)
-texture = SubResource("tex_floor2")
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-700, -20, 1400, 40)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor2"]
 shape = SubResource("shape_floor2")
@@ -97,8 +83,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatTutorial"]
-modulate = Color(0.3, 0.65, 0.3, 1)
-texture = SubResource("tex_plat_small")
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-60, -10, 120, 20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatTutorial"]
 shape = SubResource("shape_plat_small")
@@ -109,8 +97,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatApple"]
-modulate = Color(0.3, 0.65, 0.3, 1)
-texture = SubResource("tex_plat_small")
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-60, -10, 120, 20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatApple"]
 shape = SubResource("shape_plat_small")
@@ -121,8 +111,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatIsland1"]
-modulate = Color(0.3, 0.65, 0.3, 1)
-texture = SubResource("tex_plat_island")
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-40, -10, 80, 20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatIsland1"]
 shape = SubResource("shape_plat_island")
@@ -133,8 +125,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatIsland2"]
-modulate = Color(0.3, 0.65, 0.3, 1)
-texture = SubResource("tex_plat_island")
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-40, -10, 80, 20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatIsland2"]
 shape = SubResource("shape_plat_island")
@@ -145,8 +139,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/Ceiling"]
-modulate = Color(0.4, 0.25, 0.15, 1)
-texture = SubResource("tex_ceiling")
+texture_repeat = 2
+texture = ExtResource("14_dirt")
+region_enabled = true
+region_rect = Rect2(-70, -10, 140, 20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Ceiling"]
 shape = SubResource("shape_ceiling")
@@ -157,8 +153,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatFrog"]
-modulate = Color(0.3, 0.65, 0.3, 1)
-texture = SubResource("tex_plat_med")
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-80, -10, 160, 20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatFrog"]
 shape = SubResource("shape_plat_med")
@@ -169,8 +167,10 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/Pedestal"]
-modulate = Color(0.5, 0.5, 0.55, 1)
-texture = SubResource("tex_pedestal")
+texture_repeat = 2
+texture = ExtResource("14_dirt")
+region_enabled = true
+region_rect = Rect2(-40, -20, 80, 40)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Pedestal"]
 shape = SubResource("shape_pedestal")
@@ -216,7 +216,7 @@ position = Vector2(950, 200)
 position = Vector2(1900, 290)
 
 [node name="Flower" parent="Level1/PowerUps" instance=ExtResource("8_flower")]
-position = Vector2(2600, 270)
+position = Vector2(2600, 265)
 
 [node name="Enemies" type="Node2D" parent="Level1"]
 

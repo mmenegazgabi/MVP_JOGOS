@@ -8,3 +8,6 @@
 # Editor backups
 *.tmp
 *.bak
+
+# Raw asset downloads (originais e extraídos — versão usada está em assets/)
+/2D/

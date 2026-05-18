@@ -1,9 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://bplayer000001"]
+[gd_scene load_steps=6 format=3 uid="uid://bplayer000001"]
 
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_player"]
-size = Vector2(32, 48)
+[ext_resource type="Texture2D" path="res://assets/player/snow_white.png" id="2_sprite"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_standing"]
 size = Vector2(32, 48)
@@ -14,17 +12,14 @@ size = Vector2(32, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
 size = Vector2(28, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_camera_dummy"]
-size = Vector2(1, 1)
-
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 17
 script = ExtResource("1_player")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(1, 0.843137, 0, 1)
-texture = SubResource("PlaceholderTexture2D_player")
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_sprite")
 
 [node name="CollisionStanding" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_standing")
@@ -56,5 +51,5 @@ position_smoothing_enabled = true
 position_smoothing_speed = 5.0
 limit_left = 0
 limit_top = -200
-limit_right = 5000
+limit_right = 3200
 limit_bottom = 400
