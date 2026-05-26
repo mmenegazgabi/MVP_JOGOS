@@ -1,20 +1,20 @@
-[gd_scene load_steps=21 format=3 uid="uid://bmain0000001"]
+[gd_scene format=3 uid="uid://bmain0000001"]
 
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
-[ext_resource type="PackedScene" path="res://scenes/ui/victory.tscn" id="3_victory"]
-[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="4_gameover"]
-[ext_resource type="PackedScene" path="res://scenes/items/jewel.tscn" id="5_jewel"]
-[ext_resource type="PackedScene" path="res://scenes/items/apple.tscn" id="6_apple"]
-[ext_resource type="PackedScene" path="res://scenes/items/potion.tscn" id="7_potion"]
-[ext_resource type="PackedScene" path="res://scenes/items/flower.tscn" id="8_flower"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/squirrel.tscn" id="9_squirrel"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/frog.tscn" id="10_frog"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/mirror.tscn" id="11_mirror"]
-[ext_resource type="PackedScene" path="res://scenes/npcs/dunga.tscn" id="12_dunga"]
-[ext_resource type="Texture2D" path="res://assets/tiles/grass.png" id="13_grass"]
-[ext_resource type="Texture2D" path="res://assets/tiles/dirt.png" id="14_dirt"]
-[ext_resource type="Texture2D" path="res://assets/background/forest.png" id="15_bg"]
+[ext_resource type="PackedScene" uid="uid://bplayer000001" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://bhud00000001" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" uid="uid://bvictory0001" path="res://scenes/ui/victory.tscn" id="3_victory"]
+[ext_resource type="PackedScene" uid="uid://bgameover001" path="res://scenes/ui/game_over.tscn" id="4_gameover"]
+[ext_resource type="PackedScene" uid="uid://bjewel0000001" path="res://scenes/items/jewel.tscn" id="5_jewel"]
+[ext_resource type="PackedScene" uid="uid://bapple000001" path="res://scenes/items/apple.tscn" id="6_apple"]
+[ext_resource type="PackedScene" uid="uid://bpotion00001" path="res://scenes/items/potion.tscn" id="7_potion"]
+[ext_resource type="PackedScene" uid="uid://bflower00001" path="res://scenes/items/flower.tscn" id="8_flower"]
+[ext_resource type="PackedScene" uid="uid://bsquirrel0001" path="res://scenes/enemies/squirrel.tscn" id="9_squirrel"]
+[ext_resource type="PackedScene" uid="uid://bfrog0000001" path="res://scenes/enemies/frog.tscn" id="10_frog"]
+[ext_resource type="PackedScene" uid="uid://bmirror00001" path="res://scenes/enemies/mirror.tscn" id="11_mirror"]
+[ext_resource type="PackedScene" uid="uid://bdunga000001" path="res://scenes/npcs/dunga.tscn" id="12_dunga"]
+[ext_resource type="Texture2D" uid="uid://0x7k8fhvhbiq" path="res://assets/tiles/grass.png" id="13_grass"]
+[ext_resource type="Texture2D" uid="uid://c2pgu532wn5s8" path="res://assets/tiles/dirt.png" id="14_dirt"]
+[ext_resource type="Texture2D" uid="uid://cwo72mssvfbf2" path="res://assets/background/forest_landscape.jpg" id="15_bg"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
 size = Vector2(1500, 40)
@@ -22,11 +22,8 @@ size = Vector2(1500, 40)
 [sub_resource type="RectangleShape2D" id="shape_floor2"]
 size = Vector2(1400, 40)
 
-[sub_resource type="RectangleShape2D" id="shape_plat_small"]
-size = Vector2(120, 20)
-
-[sub_resource type="RectangleShape2D" id="shape_plat_med"]
-size = Vector2(160, 20)
+[sub_resource type="RectangleShape2D" id="shape_plat_tutorial"]
+size = Vector2(120, 14)
 
 [sub_resource type="RectangleShape2D" id="shape_plat_island"]
 size = Vector2(80, 20)
@@ -34,212 +31,229 @@ size = Vector2(80, 20)
 [sub_resource type="RectangleShape2D" id="shape_ceiling"]
 size = Vector2(140, 20)
 
+[sub_resource type="RectangleShape2D" id="shape_plat_med_thin"]
+size = Vector2(160, 14)
+
 [sub_resource type="RectangleShape2D" id="shape_pedestal"]
 size = Vector2(80, 40)
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1758194219]
 
-[node name="Background" type="Sprite2D" parent="."]
-texture_repeat = 2
-position = Vector2(1500, 180)
-scale = Vector2(2, 2.5)
+[node name="Background" type="Sprite2D" parent="." unique_id=1727275494]
+z_index = -10
+position = Vector2(318.5, 141.5)
+scale = Vector2(0.41133338, 0.6444444)
 texture = ExtResource("15_bg")
-region_enabled = true
-region_rect = Rect2(0, 0, 2000, 300)
 
-[node name="Level1" type="Node2D" parent="."]
+[node name="Level1" type="Node2D" parent="." unique_id=875492672]
 
-[node name="Floor1" type="StaticBody2D" parent="Level1"]
+[node name="Floor1" type="StaticBody2D" parent="Level1" unique_id=657348520]
 position = Vector2(700, 340)
-collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor1"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor1" unique_id=212217279]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
 region_rect = Rect2(-750, -20, 1500, 40)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor1" unique_id=875994102]
 shape = SubResource("shape_floor1")
 
-[node name="Floor2" type="StaticBody2D" parent="Level1"]
+[node name="Floor2" type="StaticBody2D" parent="Level1" unique_id=114348130]
 position = Vector2(2400, 340)
-collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor2"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor2" unique_id=1337823763]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
 region_rect = Rect2(-700, -20, 1400, 40)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor2" unique_id=168359052]
 shape = SubResource("shape_floor2")
 
-[node name="PlatTutorial" type="StaticBody2D" parent="Level1"]
-position = Vector2(400, 250)
-collision_layer = 1
+[node name="PlatTutorial" type="StaticBody2D" parent="Level1" unique_id=913868556]
+position = Vector2(400, 254)
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatTutorial"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatTutorial" unique_id=452517738]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
-region_rect = Rect2(-60, -10, 120, 20)
+region_rect = Rect2(-60, -7, 120, 14)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatTutorial"]
-shape = SubResource("shape_plat_small")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatTutorial" unique_id=1153381253]
+shape = SubResource("shape_plat_tutorial")
 
-[node name="PlatApple" type="StaticBody2D" parent="Level1"]
-position = Vector2(950, 230)
-collision_layer = 1
+[node name="PlatApple" type="StaticBody2D" parent="Level1" unique_id=701885440]
+position = Vector2(950, 254)
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatApple"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatApple" unique_id=246494939]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
-region_rect = Rect2(-60, -10, 120, 20)
+region_rect = Rect2(-60, -7, 120, 14)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatApple"]
-shape = SubResource("shape_plat_small")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatApple" unique_id=1220296244]
+shape = SubResource("shape_plat_tutorial")
 
-[node name="PlatIsland1" type="StaticBody2D" parent="Level1"]
+[node name="PlatIsland1" type="StaticBody2D" parent="Level1" unique_id=685550801]
 position = Vector2(1525, 290)
-collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatIsland1"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatIsland1" unique_id=976248509]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
 region_rect = Rect2(-40, -10, 80, 20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatIsland1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatIsland1" unique_id=553972046]
 shape = SubResource("shape_plat_island")
 
-[node name="PlatIsland2" type="StaticBody2D" parent="Level1"]
+[node name="PlatIsland2" type="StaticBody2D" parent="Level1" unique_id=1940246194]
 position = Vector2(1625, 280)
-collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatIsland2"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatIsland2" unique_id=114008845]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
 region_rect = Rect2(-40, -10, 80, 20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatIsland2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatIsland2" unique_id=563472874]
 shape = SubResource("shape_plat_island")
 
-[node name="Ceiling" type="StaticBody2D" parent="Level1"]
+[node name="Ceiling" type="StaticBody2D" parent="Level1" unique_id=1233518062]
 position = Vector2(1900, 250)
-collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/Ceiling"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Ceiling" unique_id=1849322353]
 texture_repeat = 2
 texture = ExtResource("14_dirt")
 region_enabled = true
 region_rect = Rect2(-70, -10, 140, 20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Ceiling"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Ceiling" unique_id=1958961817]
 shape = SubResource("shape_ceiling")
 
-[node name="PlatFrog" type="StaticBody2D" parent="Level1"]
-position = Vector2(2250, 240)
-collision_layer = 1
+[node name="PlatFrog" type="StaticBody2D" parent="Level1" unique_id=1881296638]
+position = Vector2(2250, 254)
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatFrog"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatFrog" unique_id=1213299999]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
-region_rect = Rect2(-80, -10, 160, 20)
+region_rect = Rect2(-80, -7, 160, 14)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatFrog"]
-shape = SubResource("shape_plat_med")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatFrog" unique_id=684179390]
+shape = SubResource("shape_plat_med_thin")
 
-[node name="Pedestal" type="StaticBody2D" parent="Level1"]
+[node name="Pedestal" type="StaticBody2D" parent="Level1" unique_id=647086708]
 position = Vector2(2600, 300)
-collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Level1/Pedestal"]
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Pedestal" unique_id=1568043619]
 texture_repeat = 2
 texture = ExtResource("14_dirt")
 region_enabled = true
 region_rect = Rect2(-40, -20, 80, 40)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Pedestal"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Pedestal" unique_id=1944880048]
 shape = SubResource("shape_pedestal")
 
-[node name="Jewels" type="Node2D" parent="Level1"]
+[node name="Jewels" type="Node2D" parent="Level1" unique_id=2061014367]
 
-[node name="Jewel1" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+[node name="Jewel1" parent="Level1/Jewels" unique_id=613252821 instance=ExtResource("5_jewel")]
 position = Vector2(200, 290)
 
-[node name="Jewel2" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
-position = Vector2(400, 220)
+[node name="Jewel2" parent="Level1/Jewels" unique_id=1302345969 instance=ExtResource("5_jewel")]
+position = Vector2(400, 235)
 
-[node name="Jewel3" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+[node name="Jewel3" parent="Level1/Jewels" unique_id=2025838606 instance=ExtResource("5_jewel")]
 position = Vector2(600, 290)
 
-[node name="Jewel4" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+[node name="Jewel4" parent="Level1/Jewels" unique_id=392413920 instance=ExtResource("5_jewel")]
 position = Vector2(1200, 290)
 
-[node name="Jewel5" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+[node name="Jewel5" parent="Level1/Jewels" unique_id=452601327 instance=ExtResource("5_jewel")]
 position = Vector2(1525, 260)
 
-[node name="Jewel6" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
-position = Vector2(1750, 290)
+[node name="Jewel6" parent="Level1/Jewels" unique_id=1896182573 instance=ExtResource("5_jewel")]
+position = Vector2(1752, 289)
 
-[node name="Jewel7" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+[node name="Jewel7" parent="Level1/Jewels" unique_id=1511541961 instance=ExtResource("5_jewel")]
 position = Vector2(2100, 290)
 
-[node name="Jewel8" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
-position = Vector2(2250, 210)
+[node name="Jewel8" parent="Level1/Jewels" unique_id=1082269144 instance=ExtResource("5_jewel")]
+position = Vector2(2250, 226)
 
-[node name="Jewel9" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+[node name="Jewel9" parent="Level1/Jewels" unique_id=1281000547 instance=ExtResource("5_jewel")]
 position = Vector2(2800, 290)
 
-[node name="Jewel10" parent="Level1/Jewels" instance=ExtResource("5_jewel")]
+[node name="Jewel10" parent="Level1/Jewels" unique_id=2043403077 instance=ExtResource("5_jewel")]
 position = Vector2(2950, 290)
 
-[node name="PowerUps" type="Node2D" parent="Level1"]
+[node name="PowerUps" type="Node2D" parent="Level1" unique_id=288487506]
 
-[node name="Apple" parent="Level1/PowerUps" instance=ExtResource("6_apple")]
-position = Vector2(950, 200)
+[node name="Apple" parent="Level1/PowerUps" unique_id=359816096 instance=ExtResource("6_apple")]
+position = Vector2(950, 229)
 
-[node name="Potion" parent="Level1/PowerUps" instance=ExtResource("7_potion")]
+[node name="Potion" parent="Level1/PowerUps" unique_id=486658134 instance=ExtResource("7_potion")]
 position = Vector2(1900, 290)
 
-[node name="Flower" parent="Level1/PowerUps" instance=ExtResource("8_flower")]
+[node name="Flower" parent="Level1/PowerUps" unique_id=181528866 instance=ExtResource("8_flower")]
 position = Vector2(2600, 265)
 
-[node name="Enemies" type="Node2D" parent="Level1"]
+[node name="Enemies" type="Node2D" parent="Level1" unique_id=26632988]
 
-[node name="Squirrel1" parent="Level1/Enemies" instance=ExtResource("9_squirrel")]
-position = Vector2(1100, 300)
+[node name="Squirrel1" parent="Level1/Enemies" unique_id=797635116 instance=ExtResource("9_squirrel")]
+position = Vector2(1092, 329)
 
-[node name="Squirrel2" parent="Level1/Enemies" instance=ExtResource("9_squirrel")]
-position = Vector2(2000, 300)
+[node name="Squirrel2" parent="Level1/Enemies" unique_id=1479999474 instance=ExtResource("9_squirrel")]
+position = Vector2(2001, 323)
 
-[node name="Frog1" parent="Level1/Enemies" instance=ExtResource("10_frog")]
-position = Vector2(2300, 300)
+[node name="Frog1" parent="Level1/Enemies" unique_id=1643801228 instance=ExtResource("10_frog")]
+position = Vector2(2300, 321)
 
-[node name="Mirror1" parent="Level1/Enemies" instance=ExtResource("11_mirror")]
-position = Vector2(2800, 295)
+[node name="Mirror1" parent="Level1/Enemies" unique_id=238540808 instance=ExtResource("11_mirror")]
+visible = false
+position = Vector2(2813, 136)
 
-[node name="Dunga" parent="Level1" instance=ExtResource("12_dunga")]
+[node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
 position = Vector2(3050, 295)
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Player" parent="." unique_id=1424076653 instance=ExtResource("1_player")]
 position = Vector2(50, 280)
 
-[node name="HUD" parent="." instance=ExtResource("2_hud")]
+[node name="HUD" parent="." unique_id=1581016959 instance=ExtResource("2_hud")]
 
-[node name="Victory" parent="." instance=ExtResource("3_victory")]
+[node name="Victory" parent="." unique_id=1007860967 instance=ExtResource("3_victory")]
 
-[node name="GameOver" parent="." instance=ExtResource("4_gameover")]
+[node name="GameOver" parent="." unique_id=1394900470 instance=ExtResource("4_gameover")]
+
+[node name="Background3" type="Sprite2D" parent="." unique_id=267902072]
+z_index = -10
+position = Vector2(1554, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background4" type="Sprite2D" parent="." unique_id=1198154933]
+z_index = -10
+position = Vector2(2171, 151)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background5" type="Sprite2D" parent="." unique_id=1557491151]
+z_index = -10
+position = Vector2(2784, 152)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=1495182281]
+z_index = -10
+position = Vector2(941.00006, 143.25)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
