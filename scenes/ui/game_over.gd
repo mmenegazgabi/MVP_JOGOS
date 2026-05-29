@@ -16,5 +16,8 @@ func _on_game_over() -> void:
 
 func _on_retry() -> void:
 	get_tree().paused = false
-	GameManager.reset()
+	if GameManager.has_checkpoint:
+		GameManager.respawn()
+	else:
+		GameManager.reset()
 	get_tree().reload_current_scene()
