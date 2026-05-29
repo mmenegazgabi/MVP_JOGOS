@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://0x7k8fhvhbiq" path="res://assets/tiles/grass.png" id="13_grass"]
 [ext_resource type="Texture2D" uid="uid://c2pgu532wn5s8" path="res://assets/tiles/dirt.png" id="14_dirt"]
 [ext_resource type="Texture2D" uid="uid://cwo72mssvfbf2" path="res://assets/background/forest_landscape.jpg" id="15_bg"]
+[ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
 size = Vector2(1500, 40)
@@ -255,6 +256,26 @@ position = Vector2(1900, 290)
 [node name="Flower" parent="Level1/PowerUps" unique_id=181528866 instance=ExtResource("8_flower")]
 position = Vector2(2600, 265)
 
+[node name="Hazards" type="Node2D" parent="Level1" unique_id=300000001]
+
+[node name="Spike1" parent="Level1/Hazards" unique_id=300000010 instance=ExtResource("16_spikes")]
+position = Vector2(3200, 314)
+
+[node name="Spike2" parent="Level1/Hazards" unique_id=300000011 instance=ExtResource("16_spikes")]
+position = Vector2(3224, 314)
+
+[node name="Spike3" parent="Level1/Hazards" unique_id=300000012 instance=ExtResource("16_spikes")]
+position = Vector2(3700, 314)
+
+[node name="Spike4" parent="Level1/Hazards" unique_id=300000013 instance=ExtResource("16_spikes")]
+position = Vector2(3724, 314)
+
+[node name="Spike5" parent="Level1/Hazards" unique_id=300000014 instance=ExtResource("16_spikes")]
+position = Vector2(4200, 314)
+
+[node name="Spike6" parent="Level1/Hazards" unique_id=300000015 instance=ExtResource("16_spikes")]
+position = Vector2(4224, 314)
+
 [node name="Enemies" type="Node2D" parent="Level1" unique_id=26632988]
 
 [node name="Squirrel1" parent="Level1/Enemies" unique_id=797635116 instance=ExtResource("9_squirrel")]
@@ -269,6 +290,12 @@ position = Vector2(2300, 321)
 [node name="Mirror1" parent="Level1/Enemies" unique_id=238540808 instance=ExtResource("11_mirror")]
 visible = false
 position = Vector2(2813, 136)
+
+[node name="Squirrel3" parent="Level1/Enemies" unique_id=797635117 instance=ExtResource("9_squirrel")]
+position = Vector2(3450, 320)
+
+[node name="Squirrel4" parent="Level1/Enemies" unique_id=797635118 instance=ExtResource("9_squirrel")]
+position = Vector2(3950, 320)
 
 [node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
 position = Vector2(9450, 295)
