@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
 [ext_resource type="PackedScene" uid="uid://bfallplat0001" path="res://scenes/hazards/falling_platform.tscn" id="17_fall"]
 [ext_resource type="PackedScene" uid="uid://bcheckpnt0001" path="res://scenes/checkpoint.tscn" id="19_chk"]
+[ext_resource type="Script" path="res://scenes/boss_gate.gd" id="20_gate"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="18_main"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
@@ -49,6 +50,9 @@ size = Vector2(500, 40)
 
 [sub_resource type="RectangleShape2D" id="shape_floor5"]
 size = Vector2(2000, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_gate"]
+size = Vector2(40, 200)
 
 [node name="Main" type="Node2D" unique_id=1758194219]
 script = ExtResource("18_main")
@@ -315,10 +319,6 @@ position = Vector2(2001, 323)
 [node name="Frog1" parent="Level1/Enemies" unique_id=1643801228 instance=ExtResource("10_frog")]
 position = Vector2(2300, 321)
 
-[node name="Mirror1" parent="Level1/Enemies" unique_id=238540808 instance=ExtResource("11_mirror")]
-visible = false
-position = Vector2(2813, 136)
-
 [node name="Squirrel3" parent="Level1/Enemies" unique_id=797635117 instance=ExtResource("9_squirrel")]
 position = Vector2(3450, 320)
 
@@ -335,6 +335,33 @@ position = Vector2(7100, 321)
 
 [node name="Checkpoint1" parent="Level1/Checkpoints" unique_id=400000002 instance=ExtResource("19_chk")]
 position = Vector2(6800, 300)
+
+[node name="BossArena" type="Node2D" parent="Level1" unique_id=500000001]
+
+[node name="MirrorL" parent="Level1/BossArena" unique_id=500000010 instance=ExtResource("11_mirror")]
+position = Vector2(8100, 290)
+
+[node name="MirrorR" parent="Level1/BossArena" unique_id=500000011 instance=ExtResource("11_mirror")]
+position = Vector2(8900, 290)
+
+[node name="FlowerRespawn" parent="Level1/BossArena" unique_id=500000020 instance=ExtResource("8_flower")]
+position = Vector2(7600, 300)
+
+[node name="Gate" type="StaticBody2D" parent="Level1/BossArena" unique_id=500000030]
+position = Vector2(9300, 220)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("20_gate")
+
+[node name="Sprite" type="ColorRect" parent="Level1/BossArena/Gate" unique_id=500000031]
+offset_left = -20.0
+offset_top = -100.0
+offset_right = 20.0
+offset_bottom = 100.0
+color = Color(0.6, 0.3, 0.8, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/BossArena/Gate" unique_id=500000032]
+shape = SubResource("shape_gate")
 
 [node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
 position = Vector2(9450, 295)
