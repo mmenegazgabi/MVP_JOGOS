@@ -37,6 +37,15 @@ size = Vector2(160, 14)
 [sub_resource type="RectangleShape2D" id="shape_pedestal"]
 size = Vector2(80, 40)
 
+[sub_resource type="RectangleShape2D" id="shape_floor3"]
+size = Vector2(1600, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_floor4"]
+size = Vector2(500, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_floor5"]
+size = Vector2(2000, 40)
+
 [node name="Main" type="Node2D" unique_id=1758194219]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1727275494]
@@ -164,6 +173,45 @@ region_rect = Rect2(-40, -20, 80, 40)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Pedestal" unique_id=1944880048]
 shape = SubResource("shape_pedestal")
 
+[node name="Floor3" type="StaticBody2D" parent="Level1" unique_id=657348521]
+position = Vector2(3700, 340)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor3" unique_id=212217280]
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-800, -20, 1600, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor3" unique_id=875994103]
+shape = SubResource("shape_floor3")
+
+[node name="Floor4" type="StaticBody2D" parent="Level1" unique_id=657348522]
+position = Vector2(7000, 340)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor4" unique_id=212217281]
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-250, -20, 500, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor4" unique_id=875994104]
+shape = SubResource("shape_floor4")
+
+[node name="Floor5" type="StaticBody2D" parent="Level1" unique_id=657348523]
+position = Vector2(8500, 340)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/Floor5" unique_id=212217282]
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-1000, -20, 2000, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor5" unique_id=875994105]
+shape = SubResource("shape_floor5")
+
 [node name="Jewels" type="Node2D" parent="Level1" unique_id=2061014367]
 
 [node name="Jewel1" parent="Level1/Jewels" unique_id=613252821 instance=ExtResource("5_jewel")]
@@ -223,7 +271,7 @@ visible = false
 position = Vector2(2813, 136)
 
 [node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
-position = Vector2(3050, 295)
+position = Vector2(9450, 295)
 
 [node name="Player" parent="." unique_id=1424076653 instance=ExtResource("1_player")]
 position = Vector2(50, 280)
@@ -255,5 +303,65 @@ texture = ExtResource("15_bg")
 [node name="Background2" type="Sprite2D" parent="." unique_id=1495182281]
 z_index = -10
 position = Vector2(941.00006, 143.25)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background6" type="Sprite2D" parent="." unique_id=2000000006]
+z_index = -10
+position = Vector2(3700, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background7" type="Sprite2D" parent="." unique_id=2000000007]
+z_index = -10
+position = Vector2(4300, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background8" type="Sprite2D" parent="." unique_id=2000000008]
+z_index = -10
+position = Vector2(4900, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background9" type="Sprite2D" parent="." unique_id=2000000009]
+z_index = -10
+position = Vector2(5500, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background10" type="Sprite2D" parent="." unique_id=2000000010]
+z_index = -10
+position = Vector2(6100, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background11" type="Sprite2D" parent="." unique_id=2000000011]
+z_index = -10
+position = Vector2(6700, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background12" type="Sprite2D" parent="." unique_id=2000000012]
+z_index = -10
+position = Vector2(7300, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background13" type="Sprite2D" parent="." unique_id=2000000013]
+z_index = -10
+position = Vector2(7900, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background14" type="Sprite2D" parent="." unique_id=2000000014]
+z_index = -10
+position = Vector2(8500, 145)
+scale = Vector2(0.41133338, 0.6407407)
+texture = ExtResource("15_bg")
+
+[node name="Background15" type="Sprite2D" parent="." unique_id=2000000015]
+z_index = -10
+position = Vector2(9100, 145)
 scale = Vector2(0.41133338, 0.6407407)
 texture = ExtResource("15_bg")
