@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cwo72mssvfbf2" path="res://assets/background/forest_landscape.jpg" id="15_bg"]
 [ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
 [ext_resource type="PackedScene" uid="uid://bfallplat0001" path="res://scenes/hazards/falling_platform.tscn" id="17_fall"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="18_main"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
 size = Vector2(1500, 40)
@@ -49,6 +50,7 @@ size = Vector2(500, 40)
 size = Vector2(2000, 40)
 
 [node name="Main" type="Node2D" unique_id=1758194219]
+script = ExtResource("18_main")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1727275494]
 z_index = -10
