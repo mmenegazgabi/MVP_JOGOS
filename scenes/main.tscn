@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://c2pgu532wn5s8" path="res://assets/tiles/dirt.png" id="14_dirt"]
 [ext_resource type="Texture2D" uid="uid://cwo72mssvfbf2" path="res://assets/background/forest_landscape.jpg" id="15_bg"]
 [ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
+[ext_resource type="PackedScene" uid="uid://bfallplat0001" path="res://scenes/hazards/falling_platform.tscn" id="17_fall"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
 size = Vector2(1500, 40)
@@ -276,6 +277,21 @@ position = Vector2(4200, 314)
 [node name="Spike6" parent="Level1/Hazards" unique_id=300000015 instance=ExtResource("16_spikes")]
 position = Vector2(4224, 314)
 
+[node name="FallPlat1" parent="Level1/Hazards" unique_id=300000020 instance=ExtResource("17_fall")]
+position = Vector2(4650, 290)
+
+[node name="FallPlat2" parent="Level1/Hazards" unique_id=300000021 instance=ExtResource("17_fall")]
+position = Vector2(4950, 270)
+
+[node name="FallPlat3" parent="Level1/Hazards" unique_id=300000022 instance=ExtResource("17_fall")]
+position = Vector2(5300, 280)
+
+[node name="FallPlat4" parent="Level1/Hazards" unique_id=300000023 instance=ExtResource("17_fall")]
+position = Vector2(5700, 260)
+
+[node name="FallPlat5" parent="Level1/Hazards" unique_id=300000024 instance=ExtResource("17_fall")]
+position = Vector2(6100, 280)
+
 [node name="Enemies" type="Node2D" parent="Level1" unique_id=26632988]
 
 [node name="Squirrel1" parent="Level1/Enemies" unique_id=797635116 instance=ExtResource("9_squirrel")]
@@ -296,6 +312,12 @@ position = Vector2(3450, 320)
 
 [node name="Squirrel4" parent="Level1/Enemies" unique_id=797635118 instance=ExtResource("9_squirrel")]
 position = Vector2(3950, 320)
+
+[node name="Frog2" parent="Level1/Enemies" unique_id=1643801229 instance=ExtResource("10_frog")]
+position = Vector2(6800, 321)
+
+[node name="Frog3" parent="Level1/Enemies" unique_id=1643801230 instance=ExtResource("10_frog")]
+position = Vector2(7100, 321)
 
 [node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
 position = Vector2(9450, 295)
