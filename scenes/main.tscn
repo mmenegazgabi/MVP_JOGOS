@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cwo72mssvfbf2" path="res://assets/background/forest_landscape.jpg" id="15_bg"]
 [ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
 [ext_resource type="PackedScene" uid="uid://bfallplat0001" path="res://scenes/hazards/falling_platform.tscn" id="17_fall"]
+[ext_resource type="PackedScene" uid="uid://bcheckpnt0001" path="res://scenes/checkpoint.tscn" id="19_chk"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="18_main"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
@@ -248,6 +249,12 @@ position = Vector2(2800, 290)
 [node name="Jewel10" parent="Level1/Jewels" unique_id=2043403077 instance=ExtResource("5_jewel")]
 position = Vector2(2950, 290)
 
+[node name="Jewel11" parent="Level1/Jewels" unique_id=2043403078 instance=ExtResource("5_jewel")]
+position = Vector2(6900, 280)
+
+[node name="Jewel12" parent="Level1/Jewels" unique_id=2043403079 instance=ExtResource("5_jewel")]
+position = Vector2(7200, 280)
+
 [node name="PowerUps" type="Node2D" parent="Level1" unique_id=288487506]
 
 [node name="Apple" parent="Level1/PowerUps" unique_id=359816096 instance=ExtResource("6_apple")]
@@ -258,6 +265,9 @@ position = Vector2(1900, 290)
 
 [node name="Flower" parent="Level1/PowerUps" unique_id=181528866 instance=ExtResource("8_flower")]
 position = Vector2(2600, 265)
+
+[node name="Flower2" parent="Level1/PowerUps" unique_id=181528867 instance=ExtResource("8_flower")]
+position = Vector2(7100, 300)
 
 [node name="Hazards" type="Node2D" parent="Level1" unique_id=300000001]
 
@@ -320,6 +330,11 @@ position = Vector2(6800, 321)
 
 [node name="Frog3" parent="Level1/Enemies" unique_id=1643801230 instance=ExtResource("10_frog")]
 position = Vector2(7100, 321)
+
+[node name="Checkpoints" type="Node2D" parent="Level1" unique_id=400000001]
+
+[node name="Checkpoint1" parent="Level1/Checkpoints" unique_id=400000002 instance=ExtResource("19_chk")]
+position = Vector2(6800, 300)
 
 [node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
 position = Vector2(9450, 295)
