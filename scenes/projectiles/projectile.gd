@@ -27,6 +27,13 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("mirror") and damage_source == "player":
+	if not area.is_in_group("mirror"):
+		return
+	if damage_source == "player":
 		direction *= -1
 		damage_source = "mirror"
+	elif damage_source == "mirror":
+		var mirror: Node = area.get_parent()
+		if mirror.has_method("take_hit"):
+			mirror.take_hit()
+		queue_free()
