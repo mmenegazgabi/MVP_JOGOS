@@ -9,13 +9,15 @@ signal victory_triggered
 enum PowerUpType { NONE, POTION, FLOWER }
 
 const MAX_HEALTH: int = 3
-const POTION_DURATION: float = 8.0
+const POTION_DURATION: float = 5.0
 const FLOWER_DURATION: float = 15.0
 
 var score: int = 0
 var current_health: int = MAX_HEALTH
 var active_power_up: PowerUpType = PowerUpType.NONE
 var power_up_time_left: float = 0.0
+var checkpoint_position: Vector2 = Vector2.ZERO
+var has_checkpoint: bool = false
 
 func _process(delta: float) -> void:
 	if active_power_up != PowerUpType.NONE:
@@ -60,9 +62,22 @@ func reset() -> void:
 	current_health = MAX_HEALTH
 	active_power_up = PowerUpType.NONE
 	power_up_time_left = 0.0
+	has_checkpoint = false
+	checkpoint_position = Vector2.ZERO
 	score_changed.emit(score)
 	health_changed.emit(current_health)
 	power_up_changed.emit(PowerUpType.NONE, 0.0)
 
 func trigger_victory() -> void:
 	victory_triggered.emit()
+
+func set_checkpoint(pos: Vector2) -> void:
+	checkpoint_position = pos
+	has_checkpoint = true
+
+func respawn() -> void:
+	current_health = MAX_HEALTH
+	active_power_up = PowerUpType.NONE
+	power_up_time_left = 0.0
+	health_changed.emit(current_health)
+	power_up_changed.emit(PowerUpType.NONE, 0.0)
