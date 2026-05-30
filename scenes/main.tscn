@@ -510,12 +510,6 @@ position = Vector2(10242, 295)
 [node name="FallH8" parent="Level1/Hazards" unique_id=300000047 instance=ExtResource("17_fall")]
 position = Vector2(10426, 295)
 
-[node name="SpikeH1" parent="Level1/Hazards" unique_id=300000050 instance=ExtResource("16_spikes")]
-position = Vector2(9590, 287)
-
-[node name="SpikeH2" parent="Level1/Hazards" unique_id=300000051 instance=ExtResource("16_spikes")]
-position = Vector2(10590, 287)
-
 [node name="Enemies" type="Node2D" parent="Level1" unique_id=26632988]
 
 [node name="Squirrel1" parent="Level1/Enemies" unique_id=797635116 instance=ExtResource("9_squirrel")]
@@ -553,12 +547,6 @@ position = Vector2(7650, 320)
 
 [node name="SquirrelG2" parent="Level1/Enemies" unique_id=797635131 instance=ExtResource("9_squirrel")]
 position = Vector2(8400, 320)
-
-[node name="FrogH1" parent="Level1/Enemies" unique_id=1643801250 instance=ExtResource("10_frog")]
-position = Vector2(9690, 285)
-
-[node name="FrogH2" parent="Level1/Enemies" unique_id=1643801251 instance=ExtResource("10_frog")]
-position = Vector2(10700, 285)
 
 [node name="SquirrelI1" parent="Level1/Enemies" unique_id=797635140 instance=ExtResource("9_squirrel")]
 position = Vector2(10888, 286)
