@@ -267,7 +267,7 @@ region_rect = Rect2(-80, -7, 160, 14)
 shape = SubResource("shape_plat_med_thin")
 
 [node name="PlatI1" type="StaticBody2D" parent="Level1" unique_id=600000004]
-position = Vector2(10950, 300)
+position = Vector2(10888, 300)
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatI1" unique_id=600000104]
@@ -280,20 +280,20 @@ region_rect = Rect2(-80, -7, 160, 14)
 shape = SubResource("shape_plat_med_thin")
 
 [node name="PlatI2" type="StaticBody2D" parent="Level1" unique_id=600000005]
-position = Vector2(11230, 284)
+position = Vector2(11126, 300)
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatI2" unique_id=600000105]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
-region_rect = Rect2(-40, -10, 80, 20)
+region_rect = Rect2(-80, -7, 160, 14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatI2" unique_id=600000205]
-shape = SubResource("shape_plat_island")
+shape = SubResource("shape_plat_med_thin")
 
 [node name="PlatI3" type="StaticBody2D" parent="Level1" unique_id=600000006]
-position = Vector2(11500, 294)
+position = Vector2(11364, 300)
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatI3" unique_id=600000106]
@@ -306,17 +306,30 @@ region_rect = Rect2(-80, -7, 160, 14)
 shape = SubResource("shape_plat_med_thin")
 
 [node name="PlatI4" type="StaticBody2D" parent="Level1" unique_id=600000007]
-position = Vector2(11770, 282)
+position = Vector2(11602, 300)
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/PlatI4" unique_id=600000107]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
-region_rect = Rect2(-40, -10, 80, 20)
+region_rect = Rect2(-80, -7, 160, 14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatI4" unique_id=600000207]
-shape = SubResource("shape_plat_island")
+shape = SubResource("shape_plat_med_thin")
+
+[node name="PlatI5" type="StaticBody2D" parent="Level1" unique_id=600000009]
+position = Vector2(11840, 300)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/PlatI5" unique_id=600000109]
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-80, -7, 160, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/PlatI5" unique_id=600000209]
+shape = SubResource("shape_plat_med_thin")
 
 [node name="FloorPreBoss" type="StaticBody2D" parent="Level1" unique_id=600000008]
 position = Vector2(12100, 340)
@@ -330,6 +343,19 @@ region_rect = Rect2(-100, -20, 200, 40)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/FloorPreBoss" unique_id=600000208]
 shape = SubResource("shape_preboss")
+
+[node name="RestLedgeA" type="StaticBody2D" parent="Level1" unique_id=600000010]
+position = Vector2(5625, 300)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level1/RestLedgeA" unique_id=600000110]
+texture_repeat = 2
+texture = ExtResource("13_grass")
+region_enabled = true
+region_rect = Rect2(-80, -7, 160, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/RestLedgeA" unique_id=600000210]
+shape = SubResource("shape_plat_med_thin")
 
 [node name="Jewels" type="Node2D" parent="Level1" unique_id=2061014367]
 
@@ -401,19 +427,34 @@ position = Vector2(4200, 314)
 position = Vector2(4224, 314)
 
 [node name="FallPlat1" parent="Level1/Hazards" unique_id=300000020 instance=ExtResource("17_fall")]
-position = Vector2(4650, 290)
+position = Vector2(4647, 295)
 
 [node name="FallPlat2" parent="Level1/Hazards" unique_id=300000021 instance=ExtResource("17_fall")]
-position = Vector2(4950, 270)
+position = Vector2(4834, 295)
 
 [node name="FallPlat3" parent="Level1/Hazards" unique_id=300000022 instance=ExtResource("17_fall")]
-position = Vector2(5300, 280)
+position = Vector2(5021, 295)
 
 [node name="FallPlat4" parent="Level1/Hazards" unique_id=300000023 instance=ExtResource("17_fall")]
-position = Vector2(5700, 260)
+position = Vector2(5208, 295)
 
 [node name="FallPlat5" parent="Level1/Hazards" unique_id=300000024 instance=ExtResource("17_fall")]
-position = Vector2(6100, 280)
+position = Vector2(5395, 295)
+
+[node name="FallPlat6" parent="Level1/Hazards" unique_id=300000025 instance=ExtResource("17_fall")]
+position = Vector2(5852, 295)
+
+[node name="FallPlat7" parent="Level1/Hazards" unique_id=300000026 instance=ExtResource("17_fall")]
+position = Vector2(6039, 295)
+
+[node name="FallPlat8" parent="Level1/Hazards" unique_id=300000027 instance=ExtResource("17_fall")]
+position = Vector2(6226, 295)
+
+[node name="FallPlat9" parent="Level1/Hazards" unique_id=300000028 instance=ExtResource("17_fall")]
+position = Vector2(6413, 295)
+
+[node name="FallPlat10" parent="Level1/Hazards" unique_id=300000029 instance=ExtResource("17_fall")]
+position = Vector2(6600, 295)
 
 [node name="SpikeE1" parent="Level1/Hazards" unique_id=300000016 instance=ExtResource("16_spikes")]
 position = Vector2(4050, 314)
@@ -446,19 +487,28 @@ position = Vector2(8600, 314)
 position = Vector2(8624, 314)
 
 [node name="FallH1" parent="Level1/Hazards" unique_id=300000040 instance=ExtResource("17_fall")]
-position = Vector2(9050, 300)
+position = Vector2(8850, 295)
 
 [node name="FallH2" parent="Level1/Hazards" unique_id=300000041 instance=ExtResource("17_fall")]
-position = Vector2(9330, 288)
+position = Vector2(9040, 295)
 
 [node name="FallH3" parent="Level1/Hazards" unique_id=300000042 instance=ExtResource("17_fall")]
-position = Vector2(9950, 285)
+position = Vector2(9230, 295)
 
 [node name="FallH4" parent="Level1/Hazards" unique_id=300000043 instance=ExtResource("17_fall")]
-position = Vector2(10230, 295)
+position = Vector2(9420, 295)
 
 [node name="FallH5" parent="Level1/Hazards" unique_id=300000044 instance=ExtResource("17_fall")]
-position = Vector2(10450, 285)
+position = Vector2(9874, 295)
+
+[node name="FallH6" parent="Level1/Hazards" unique_id=300000045 instance=ExtResource("17_fall")]
+position = Vector2(10058, 295)
+
+[node name="FallH7" parent="Level1/Hazards" unique_id=300000046 instance=ExtResource("17_fall")]
+position = Vector2(10242, 295)
+
+[node name="FallH8" parent="Level1/Hazards" unique_id=300000047 instance=ExtResource("17_fall")]
+position = Vector2(10426, 295)
 
 [node name="SpikeH1" parent="Level1/Hazards" unique_id=300000050 instance=ExtResource("16_spikes")]
 position = Vector2(9590, 287)
@@ -511,10 +561,10 @@ position = Vector2(9690, 285)
 position = Vector2(10700, 285)
 
 [node name="SquirrelI1" parent="Level1/Enemies" unique_id=797635140 instance=ExtResource("9_squirrel")]
-position = Vector2(10950, 286)
+position = Vector2(10888, 286)
 
 [node name="FrogI1" parent="Level1/Enemies" unique_id=1643801260 instance=ExtResource("10_frog")]
-position = Vector2(11500, 280)
+position = Vector2(11364, 286)
 
 [node name="FrogI2" parent="Level1/Enemies" unique_id=1643801261 instance=ExtResource("10_frog")]
 position = Vector2(12600, 321)
