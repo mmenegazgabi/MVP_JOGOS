@@ -13,9 +13,6 @@ extends StaticBody2D
 
 var is_open: bool = false
 
-func _ready() -> void:
-	add_to_group("boss_gate")
-
 func _process(_delta: float) -> void:
 	if is_open or horde == null:
 		return
