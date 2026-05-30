@@ -4,6 +4,7 @@ const SPEED: float = 200.0
 const CROUCH_SPEED: float = 80.0
 const JUMP_VELOCITY: float = -400.0
 const GRAVITY: float = 980.0
+const BODY_SCALE_Y: float = 0.6
 const PROJECTILE_SCENE: PackedScene = preload("res://scenes/projectiles/projectile.tscn")
 
 @onready var collision_standing: CollisionShape2D = $CollisionStanding
@@ -59,7 +60,7 @@ func _physics_process(delta: float) -> void:
 func _update_crouch_state() -> void:
 	collision_standing.disabled = is_crouching
 	collision_crouch.disabled = not is_crouching
-	sprite.scale.y = 0.5 if is_crouching else 1.0
+	sprite.scale.y = BODY_SCALE_Y * (0.5 if is_crouching else 1.0)
 	sprite.position.y = 12 if is_crouching else 0
 
 func take_damage(amount: int = 1) -> void:
