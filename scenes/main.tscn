@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
 [ext_resource type="PackedScene" uid="uid://bfallplat0001" path="res://scenes/hazards/falling_platform.tscn" id="17_fall"]
 [ext_resource type="PackedScene" uid="uid://bcheckpnt0001" path="res://scenes/checkpoint.tscn" id="19_chk"]
+[ext_resource type="Script" path="res://scenes/arena_gate.gd" id="20_arena_gate"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="18_main"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
@@ -48,6 +49,9 @@ size = Vector2(540, 40)
 
 [sub_resource type="RectangleShape2D" id="shape_floor5"]
 size = Vector2(2000, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_gate"]
+size = Vector2(40, 200)
 
 [sub_resource type="RectangleShape2D" id="shape_floorG"]
 size = Vector2(1300, 40)
@@ -549,9 +553,6 @@ position = Vector2(10888, 286)
 [node name="FrogI1" parent="Level1/Enemies" unique_id=1643801260 instance=ExtResource("10_frog")]
 position = Vector2(11364, 286)
 
-[node name="FrogI2" parent="Level1/Enemies" unique_id=1643801261 instance=ExtResource("10_frog")]
-position = Vector2(12600, 321)
-
 [node name="Checkpoints" type="Node2D" parent="Level1" unique_id=400000001]
 
 [node name="Checkpoint1" parent="Level1/Checkpoints" unique_id=400000002 instance=ExtResource("19_chk")]
@@ -564,6 +565,43 @@ position = Vector2(12040, 300)
 
 [node name="FlowerRespawn" parent="Level1/BossArena" unique_id=500000020 instance=ExtResource("8_flower")]
 position = Vector2(12400, 300)
+
+[node name="Horde" type="Node2D" parent="Level1/BossArena" unique_id=500000040]
+
+[node name="HFrog1" parent="Level1/BossArena/Horde" unique_id=500000041 instance=ExtResource("10_frog")]
+position = Vector2(12600, 321)
+
+[node name="HSquirrel1" parent="Level1/BossArena/Horde" unique_id=500000042 instance=ExtResource("9_squirrel")]
+position = Vector2(12900, 320)
+
+[node name="HFrog2" parent="Level1/BossArena/Horde" unique_id=500000043 instance=ExtResource("10_frog")]
+position = Vector2(13150, 321)
+
+[node name="HSquirrel2" parent="Level1/BossArena/Horde" unique_id=500000044 instance=ExtResource("9_squirrel")]
+position = Vector2(13400, 320)
+
+[node name="HFrog3" parent="Level1/BossArena/Horde" unique_id=500000045 instance=ExtResource("10_frog")]
+position = Vector2(13650, 321)
+
+[node name="HSquirrel3" parent="Level1/BossArena/Horde" unique_id=500000046 instance=ExtResource("9_squirrel")]
+position = Vector2(13850, 320)
+
+[node name="Gate" type="StaticBody2D" parent="Level1/BossArena" unique_id=500000030]
+position = Vector2(14000, 220)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("20_arena_gate")
+horde_path = NodePath("../Horde")
+
+[node name="Sprite" type="ColorRect" parent="Level1/BossArena/Gate" unique_id=500000031]
+offset_left = -20.0
+offset_top = -100.0
+offset_right = 20.0
+offset_bottom = 100.0
+color = Color(0.6, 0.3, 0.8, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/BossArena/Gate" unique_id=500000032]
+shape = SubResource("shape_gate")
 
 [node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
 position = Vector2(14150, 295)
