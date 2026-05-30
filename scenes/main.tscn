@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://bflower00001" path="res://scenes/items/flower.tscn" id="8_flower"]
 [ext_resource type="PackedScene" uid="uid://bsquirrel0001" path="res://scenes/enemies/squirrel.tscn" id="9_squirrel"]
 [ext_resource type="PackedScene" uid="uid://bfrog0000001" path="res://scenes/enemies/frog.tscn" id="10_frog"]
-[ext_resource type="PackedScene" uid="uid://bmirror00001" path="res://scenes/enemies/mirror.tscn" id="11_mirror"]
 [ext_resource type="PackedScene" uid="uid://bdunga000001" path="res://scenes/npcs/dunga.tscn" id="12_dunga"]
 [ext_resource type="Texture2D" uid="uid://0x7k8fhvhbiq" path="res://assets/tiles/grass.png" id="13_grass"]
 [ext_resource type="Texture2D" uid="uid://c2pgu532wn5s8" path="res://assets/tiles/dirt.png" id="14_dirt"]
@@ -18,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
 [ext_resource type="PackedScene" uid="uid://bfallplat0001" path="res://scenes/hazards/falling_platform.tscn" id="17_fall"]
 [ext_resource type="PackedScene" uid="uid://bcheckpnt0001" path="res://scenes/checkpoint.tscn" id="19_chk"]
-[ext_resource type="Script" path="res://scenes/boss_gate.gd" id="20_gate"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="18_main"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
@@ -50,9 +48,6 @@ size = Vector2(540, 40)
 
 [sub_resource type="RectangleShape2D" id="shape_floor5"]
 size = Vector2(2000, 40)
-
-[sub_resource type="RectangleShape2D" id="shape_gate"]
-size = Vector2(40, 200)
 
 [sub_resource type="RectangleShape2D" id="shape_floorG"]
 size = Vector2(1300, 40)
@@ -567,30 +562,8 @@ position = Vector2(12040, 300)
 
 [node name="BossArena" type="Node2D" parent="Level1" unique_id=500000001]
 
-[node name="MirrorL" parent="Level1/BossArena" unique_id=500000010 instance=ExtResource("11_mirror")]
-position = Vector2(12800, 290)
-
-[node name="MirrorR" parent="Level1/BossArena" unique_id=500000011 instance=ExtResource("11_mirror")]
-position = Vector2(13600, 290)
-
 [node name="FlowerRespawn" parent="Level1/BossArena" unique_id=500000020 instance=ExtResource("8_flower")]
 position = Vector2(12400, 300)
-
-[node name="Gate" type="StaticBody2D" parent="Level1/BossArena" unique_id=500000030]
-position = Vector2(14000, 220)
-collision_layer = 1
-collision_mask = 0
-script = ExtResource("20_gate")
-
-[node name="Sprite" type="ColorRect" parent="Level1/BossArena/Gate" unique_id=500000031]
-offset_left = -20.0
-offset_top = -100.0
-offset_right = 20.0
-offset_bottom = 100.0
-color = Color(0.6, 0.3, 0.8, 0.5)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/BossArena/Gate" unique_id=500000032]
-shape = SubResource("shape_gate")
 
 [node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
 position = Vector2(14150, 295)
