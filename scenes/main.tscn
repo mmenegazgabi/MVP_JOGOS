@@ -46,7 +46,7 @@ size = Vector2(80, 40)
 size = Vector2(1600, 40)
 
 [sub_resource type="RectangleShape2D" id="shape_floor4"]
-size = Vector2(500, 40)
+size = Vector2(540, 40)
 
 [sub_resource type="RectangleShape2D" id="shape_floor5"]
 size = Vector2(2000, 40)
@@ -202,14 +202,14 @@ region_rect = Rect2(-800, -20, 1600, 40)
 shape = SubResource("shape_floor3")
 
 [node name="Floor4" type="StaticBody2D" parent="Level1" unique_id=657348522]
-position = Vector2(7000, 340)
+position = Vector2(7020, 340)
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Level1/Floor4" unique_id=212217281]
 texture_repeat = 2
 texture = ExtResource("13_grass")
 region_enabled = true
-region_rect = Rect2(-250, -20, 500, 40)
+region_rect = Rect2(-270, -20, 540, 40)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/Floor4" unique_id=875994104]
 shape = SubResource("shape_floor4")
