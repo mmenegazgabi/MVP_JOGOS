@@ -72,6 +72,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 15200, 540)
 
 [node name="Level1" type="Node2D" parent="." unique_id=875492672]
+position = Vector2(0, 40)
 
 [node name="Floor1" type="StaticBody2D" parent="Level1" unique_id=657348520]
 position = Vector2(700, 340)
@@ -613,7 +614,7 @@ position = Vector2(14080, 294)
 position = Vector2(14140, 294)
 
 [node name="Player" parent="." unique_id=1424076653 instance=ExtResource("1_player")]
-position = Vector2(50, 280)
+position = Vector2(50, 320)
 
 [node name="HUD" parent="." unique_id=1581016959 instance=ExtResource("2_hud")]
 
