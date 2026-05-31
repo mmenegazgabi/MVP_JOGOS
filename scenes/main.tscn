@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bdengoso0001" path="res://scenes/npcs/dengoso.tscn" id="22_dengoso"]
 [ext_resource type="Texture2D" uid="uid://0x7k8fhvhbiq" path="res://assets/tiles/grass.png" id="13_grass"]
 [ext_resource type="Texture2D" uid="uid://c2pgu532wn5s8" path="res://assets/tiles/dirt.png" id="14_dirt"]
-[ext_resource type="Texture2D" uid="uid://cwo72mssvfbf2" path="res://assets/background/forest_landscape.jpg" id="15_bg"]
+[ext_resource type="Texture2D" path="res://assets/background/forest_seamless.png" id="15_bg"]
 [ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
 [ext_resource type="PackedScene" uid="uid://bfallplat0001" path="res://scenes/hazards/falling_platform.tscn" id="17_fall"]
 [ext_resource type="PackedScene" uid="uid://bcheckpnt0001" path="res://scenes/checkpoint.tscn" id="19_chk"]
@@ -65,9 +65,11 @@ script = ExtResource("18_main")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1727275494]
 z_index = -10
-position = Vector2(318.5, 141.5)
-scale = Vector2(0.41133338, 0.6444444)
+texture_repeat = 2
+position = Vector2(7300, 216)
 texture = ExtResource("15_bg")
+region_enabled = true
+region_rect = Rect2(0, 0, 15200, 432)
 
 [node name="Level1" type="Node2D" parent="." unique_id=875492672]
 
@@ -618,141 +620,3 @@ position = Vector2(50, 280)
 [node name="Victory" parent="." unique_id=1007860967 instance=ExtResource("3_victory")]
 
 [node name="GameOver" parent="." unique_id=1394900470 instance=ExtResource("4_gameover")]
-
-[node name="Background3" type="Sprite2D" parent="." unique_id=267902072]
-z_index = -10
-position = Vector2(1554, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background4" type="Sprite2D" parent="." unique_id=1198154933]
-z_index = -10
-position = Vector2(2171, 151)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background5" type="Sprite2D" parent="." unique_id=1557491151]
-z_index = -10
-position = Vector2(2784, 152)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background2" type="Sprite2D" parent="." unique_id=1495182281]
-z_index = -10
-position = Vector2(941.00006, 143.25)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background6" type="Sprite2D" parent="." unique_id=2000000006]
-z_index = -10
-position = Vector2(3700, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background7" type="Sprite2D" parent="." unique_id=2000000007]
-z_index = -10
-position = Vector2(4300, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background8" type="Sprite2D" parent="." unique_id=2000000008]
-z_index = -10
-position = Vector2(4900, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background9" type="Sprite2D" parent="." unique_id=2000000009]
-z_index = -10
-position = Vector2(5500, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background10" type="Sprite2D" parent="." unique_id=2000000010]
-z_index = -10
-position = Vector2(6100, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background11" type="Sprite2D" parent="." unique_id=2000000011]
-z_index = -10
-position = Vector2(6700, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background12" type="Sprite2D" parent="." unique_id=2000000012]
-z_index = -10
-position = Vector2(7300, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background13" type="Sprite2D" parent="." unique_id=2000000013]
-z_index = -10
-position = Vector2(7900, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background14" type="Sprite2D" parent="." unique_id=2000000014]
-z_index = -10
-position = Vector2(8500, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background15" type="Sprite2D" parent="." unique_id=2000000015]
-z_index = -10
-position = Vector2(9100, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background16" type="Sprite2D" parent="." unique_id=2000000016]
-z_index = -10
-position = Vector2(9700, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background17" type="Sprite2D" parent="." unique_id=2000000017]
-z_index = -10
-position = Vector2(10300, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background18" type="Sprite2D" parent="." unique_id=2000000018]
-z_index = -10
-position = Vector2(10900, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background19" type="Sprite2D" parent="." unique_id=2000000019]
-z_index = -10
-position = Vector2(11500, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background20" type="Sprite2D" parent="." unique_id=2000000020]
-z_index = -10
-position = Vector2(12100, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background21" type="Sprite2D" parent="." unique_id=2000000021]
-z_index = -10
-position = Vector2(12700, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background22" type="Sprite2D" parent="." unique_id=2000000022]
-z_index = -10
-position = Vector2(13300, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background23" type="Sprite2D" parent="." unique_id=2000000023]
-z_index = -10
-position = Vector2(13900, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
-
-[node name="Background24" type="Sprite2D" parent="." unique_id=2000000024]
-z_index = -10
-position = Vector2(14500, 145)
-scale = Vector2(0.41133338, 0.6407407)
-texture = ExtResource("15_bg")
