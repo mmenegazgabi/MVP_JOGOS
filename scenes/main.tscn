@@ -66,10 +66,10 @@ script = ExtResource("18_main")
 [node name="Background" type="Sprite2D" parent="." unique_id=1727275494]
 z_index = -10
 texture_repeat = 2
-position = Vector2(7300, 216)
+position = Vector2(7300, 140)
 texture = ExtResource("15_bg")
 region_enabled = true
-region_rect = Rect2(0, 0, 15200, 432)
+region_rect = Rect2(0, 0, 15200, 540)
 
 [node name="Level1" type="Node2D" parent="." unique_id=875492672]
 
