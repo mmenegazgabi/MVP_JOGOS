@@ -7,6 +7,6 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		GameManager.heal(1)
+		GameManager.gain_life(1)
 		GameManager.add_score(SCORE_VALUE)
 		queue_free()

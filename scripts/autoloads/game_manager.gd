@@ -44,6 +44,11 @@ func heal(amount: int) -> void:
 	current_health = min(current_health + amount, MAX_HEALTH)
 	health_changed.emit(current_health)
 
+## Vida extra: aumenta a vida podendo ULTRAPASSAR o maximo (coracao extra).
+func gain_life(amount: int = 1) -> void:
+	current_health += amount
+	health_changed.emit(current_health)
+
 func activate_power_up(type: PowerUpType) -> void:
 	active_power_up = type
 	power_up_time_left = POTION_DURATION if type == PowerUpType.POTION else FLOWER_DURATION
