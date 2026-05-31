@@ -10,7 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://bflower00001" path="res://scenes/items/flower.tscn" id="8_flower"]
 [ext_resource type="PackedScene" uid="uid://bsquirrel0001" path="res://scenes/enemies/squirrel.tscn" id="9_squirrel"]
 [ext_resource type="PackedScene" uid="uid://bfrog0000001" path="res://scenes/enemies/frog.tscn" id="10_frog"]
-[ext_resource type="PackedScene" uid="uid://bdunga000001" path="res://scenes/npcs/dunga.tscn" id="12_dunga"]
+[ext_resource type="PackedScene" uid="uid://batchim00001" path="res://scenes/npcs/atchim.tscn" id="21_atchim"]
+[ext_resource type="PackedScene" uid="uid://bdengoso0001" path="res://scenes/npcs/dengoso.tscn" id="22_dengoso"]
 [ext_resource type="Texture2D" uid="uid://0x7k8fhvhbiq" path="res://assets/tiles/grass.png" id="13_grass"]
 [ext_resource type="Texture2D" uid="uid://c2pgu532wn5s8" path="res://assets/tiles/dirt.png" id="14_dirt"]
 [ext_resource type="Texture2D" uid="uid://cwo72mssvfbf2" path="res://assets/background/forest_landscape.jpg" id="15_bg"]
@@ -603,8 +604,11 @@ color = Color(0.6, 0.3, 0.8, 0.5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/BossArena/Gate" unique_id=500000032]
 shape = SubResource("shape_gate")
 
-[node name="Dunga" parent="Level1" unique_id=1221816497 instance=ExtResource("12_dunga")]
-position = Vector2(14150, 295)
+[node name="Atchim" parent="Level1" unique_id=1221816497 instance=ExtResource("21_atchim")]
+position = Vector2(14060, 295)
+
+[node name="Dengoso" parent="Level1" unique_id=1221816498 instance=ExtResource("22_dengoso")]
+position = Vector2(14160, 295)
 
 [node name="Player" parent="." unique_id=1424076653 instance=ExtResource("1_player")]
 position = Vector2(50, 280)
