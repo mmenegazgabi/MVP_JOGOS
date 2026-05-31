@@ -104,6 +104,6 @@ func _on_attack_hit(body: Node2D) -> void:
 
 func _shoot_projectile() -> void:
 	var p: Area2D = PROJECTILE_SCENE.instantiate()
-	p.global_position = global_position
 	p.direction = -1 if sprite.flip_h else 1
 	get_parent().add_child(p)
+	p.global_position = global_position + Vector2(20 * p.direction, 0)
