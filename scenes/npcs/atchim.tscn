@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://batchim00001"]
+[gd_scene format=3 uid="uid://batchim00001"]
 
 [ext_resource type="Script" path="res://scenes/npcs/dunga.gd" id="1_npc"]
 [ext_resource type="Texture2D" path="res://assets/npcs/atchim.png" id="2_tex"]
@@ -12,7 +12,6 @@ collision_mask = 2
 script = ExtResource("1_npc")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
