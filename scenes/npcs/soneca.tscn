@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bsoneca00001"]
+
+[ext_resource type="Script" path="res://scenes/npcs/dunga.gd" id="1_npc"]
+[ext_resource type="Texture2D" uid="uid://csonecatex001" path="res://assets/npcs/soneca.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(32, 40)
+
+[node name="Soneca" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_npc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_npc")

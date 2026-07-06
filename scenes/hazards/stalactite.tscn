@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bstalac000001"]
+
+[ext_resource type="Script" path="res://scenes/hazards/stalactite.gd" id="1_stalactite"]
+[ext_resource type="Texture2D" path="res://assets/hazards/spike.png" id="2_spike_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tip"]
+size = Vector2(20, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detect"]
+size = Vector2(40, 300)
+
+[node name="Stalactite" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_stalactite")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 3)
+scale = Vector2(0.5, -0.5)
+texture = ExtResource("2_spike_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_tip")
+
+[node name="DetectArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea"]
+position = Vector2(0, 160)
+shape = SubResource("RectangleShape2D_detect")
