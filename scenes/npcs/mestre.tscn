@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bmestre000001"]
+
+[ext_resource type="Script" path="res://scenes/npcs/mestre.gd" id="1_mestre"]
+[ext_resource type="Texture2D" uid="uid://cmestretex001" path="res://assets/npcs/mestre.png" id="2_mestre_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mestre"]
+size = Vector2(32, 44)
+
+[node name="Mestre" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_mestre")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_mestre_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mestre")

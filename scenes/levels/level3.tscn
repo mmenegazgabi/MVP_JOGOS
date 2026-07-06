@@ -1,0 +1,650 @@
+[gd_scene load_steps=21 format=3 uid="uid://blevel3000001"]
+
+[ext_resource type="Script" path="res://scripts/level3.gd" id="1_l3"]
+[ext_resource type="PackedScene" uid="uid://bplayer000001" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bhud00000001" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" uid="uid://bvictory0001" path="res://scenes/ui/victory.tscn" id="4_victory"]
+[ext_resource type="PackedScene" uid="uid://bgameover001" path="res://scenes/ui/game_over.tscn" id="5_gameover"]
+[ext_resource type="PackedScene" uid="uid://bjewel0000001" path="res://scenes/items/jewel.tscn" id="6_jewel"]
+[ext_resource type="Texture2D" uid="uid://ccastlebrk001" path="res://assets/tiles/castle_brick.png" id="7_brick"]
+[ext_resource type="Texture2D" uid="uid://ccastlebg0001" path="res://assets/background/castle_bg.png" id="8_bg"]
+[ext_resource type="PackedScene" uid="uid://brainha000001" path="res://scenes/enemies/rainha.tscn" id="9_rainha"]
+[ext_resource type="PackedScene" uid="uid://bmestre000001" path="res://scenes/npcs/mestre.tscn" id="10_mestre"]
+[ext_resource type="PackedScene" uid="uid://bcastlefall01" path="res://scenes/hazards/castle_falling.tscn" id="11_fall"]
+[ext_resource type="PackedScene" uid="uid://bspider000001" path="res://scenes/enemies/spider.tscn" id="12_spider"]
+[ext_resource type="PackedScene" uid="uid://bcastlerock01" path="res://scenes/enemies/castle_rock.tscn" id="15_rock"]
+[ext_resource type="PackedScene" uid="uid://bheartgem0001" path="res://scenes/items/heart_gem.tscn" id="16_heart"]
+[ext_resource type="PackedScene" uid="uid://bcheckpnt0001" path="res://scenes/checkpoint.tscn" id="14_chk"]
+[ext_resource type="AudioStream" uid="uid://baudiolvl3music" path="res://assets/audio/level3_music.mp3" id="17_music"]
+
+[sub_resource type="RectangleShape2D" id="s_ledge"]
+size = Vector2(88, 16)
+
+[sub_resource type="RectangleShape2D" id="s_floorB"]
+size = Vector2(680, 24)
+
+[sub_resource type="RectangleShape2D" id="s_floorT"]
+size = Vector2(240, 24)
+
+[sub_resource type="RectangleShape2D" id="s_trigger"]
+size = Vector2(300, 120)
+
+[node name="Main3" type="Node2D"]
+script = ExtResource("1_l3")
+camera_start_y = -140
+camera_top_y = -2200.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.82, 0.82, 0.95, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_music")
+volume_db = -6.0
+autoplay = true
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(320, -1130)
+texture = ExtResource("8_bg")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 2580)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, -140)
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="BottomFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(320, 0)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/BottomFloor"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-340, -12, 680, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/BottomFloor"]
+shape = SubResource("s_floorB")
+
+[node name="Platforms" type="Node2D" parent="Level"]
+
+[node name="Ledge1" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(140, -84)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge1"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge1"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge2" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -84)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge2"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge2"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge3" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -168)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge3"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge3"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge4" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(500, -168)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge4"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge4"]
+shape = SubResource("s_ledge")
+
+[node name="Fall5" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(140, -252)
+
+[node name="Ledge6" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -252)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge6"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge6"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge7" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -336)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge7"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge7"]
+shape = SubResource("s_ledge")
+
+[node name="Fall8" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(500, -336)
+
+[node name="Ledge9" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(140, -420)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge9"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge9"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge10" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -420)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge10"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge10"]
+shape = SubResource("s_ledge")
+
+[node name="Fall11" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(260, -504)
+
+[node name="Ledge12" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(500, -504)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge12"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge12"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge13" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(140, -588)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge13"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge13"]
+shape = SubResource("s_ledge")
+
+[node name="Fall14" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(380, -588)
+
+[node name="Ledge15" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -672)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge15"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge15"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge16" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(500, -672)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge16"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge16"]
+shape = SubResource("s_ledge")
+
+[node name="Fall17" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(140, -756)
+
+[node name="Ledge18" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -756)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge18"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge18"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge19" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -840)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge19"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge19"]
+shape = SubResource("s_ledge")
+
+[node name="Fall20" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(500, -840)
+
+[node name="Ledge21" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(140, -924)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge21"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge21"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge22" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -924)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge22"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge22"]
+shape = SubResource("s_ledge")
+
+[node name="Fall23" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(260, -1008)
+
+[node name="Ledge24" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(500, -1008)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge24"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge24"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge25" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(140, -1092)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge25"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge25"]
+shape = SubResource("s_ledge")
+
+[node name="Fall26" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(380, -1092)
+
+[node name="Ledge27" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -1176)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge27"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge27"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge28" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(500, -1176)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge28"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge28"]
+shape = SubResource("s_ledge")
+
+[node name="Fall29" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(140, -1260)
+
+[node name="Ledge30" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -1260)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge30"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge30"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge31" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -1344)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge31"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge31"]
+shape = SubResource("s_ledge")
+
+[node name="Fall32" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(500, -1344)
+
+[node name="Ledge33" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(140, -1428)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge33"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge33"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge34" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -1428)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge34"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge34"]
+shape = SubResource("s_ledge")
+
+[node name="Fall35" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(260, -1512)
+
+[node name="Ledge36" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(500, -1512)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge36"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge36"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge37" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(140, -1596)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge37"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge37"]
+shape = SubResource("s_ledge")
+
+[node name="Fall38" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(380, -1596)
+
+[node name="Ledge39" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -1680)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge39"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge39"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge40" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(500, -1680)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge40"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge40"]
+shape = SubResource("s_ledge")
+
+[node name="Fall41" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(140, -1764)
+
+[node name="Ledge42" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -1764)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge42"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge42"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge43" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -1848)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge43"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge43"]
+shape = SubResource("s_ledge")
+
+[node name="Fall44" parent="Level/Platforms" instance=ExtResource("11_fall")]
+position = Vector2(500, -1848)
+
+[node name="Ledge45" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(140, -1932)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge45"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge45"]
+shape = SubResource("s_ledge")
+
+[node name="Ledge46" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(380, -1932)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Ledge46"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Ledge46"]
+shape = SubResource("s_ledge")
+
+[node name="Merge" type="StaticBody2D" parent="Level/Platforms"]
+position = Vector2(260, -2016)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Platforms/Merge"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Platforms/Merge"]
+shape = SubResource("s_ledge")
+
+[node name="Jewels" type="Node2D" parent="Level"]
+
+[node name="Jewel1" parent="Level/Jewels" instance=ExtResource("6_jewel")]
+position = Vector2(500, -194)
+
+[node name="Jewel2" parent="Level/Jewels" instance=ExtResource("6_jewel")]
+position = Vector2(500, -530)
+
+[node name="Jewel3" parent="Level/Jewels" instance=ExtResource("6_jewel")]
+position = Vector2(500, -698)
+
+[node name="Jewel4" parent="Level/Jewels" instance=ExtResource("6_jewel")]
+position = Vector2(500, -1034)
+
+[node name="Jewel5" parent="Level/Jewels" instance=ExtResource("6_jewel")]
+position = Vector2(500, -1202)
+
+[node name="Jewel6" parent="Level/Jewels" instance=ExtResource("6_jewel")]
+position = Vector2(500, -1538)
+
+[node name="Jewel7" parent="Level/Jewels" instance=ExtResource("6_jewel")]
+position = Vector2(500, -1706)
+
+[node name="Heart1" parent="Level/Jewels" instance=ExtResource("16_heart")]
+position = Vector2(260, -702)
+
+[node name="Heart2" parent="Level/Jewels" instance=ExtResource("16_heart")]
+position = Vector2(140, -1458)
+
+[node name="Enemies" type="Node2D" parent="Level"]
+
+[node name="SpiderWalk1" parent="Level/Enemies" instance=ExtResource("12_spider")]
+position = Vector2(260, -360)
+
+[node name="SpiderWalk2" parent="Level/Enemies" instance=ExtResource("12_spider")]
+position = Vector2(140, -612)
+
+[node name="SpiderWalk3" parent="Level/Enemies" instance=ExtResource("12_spider")]
+position = Vector2(380, -1284)
+
+[node name="SpiderWalk4" parent="Level/Enemies" instance=ExtResource("12_spider")]
+position = Vector2(500, -1536)
+
+[node name="Rock1" parent="Level/Enemies" instance=ExtResource("15_rock")]
+position = Vector2(140, -444)
+direction = 1
+
+[node name="Rock2" parent="Level/Enemies" instance=ExtResource("15_rock")]
+position = Vector2(380, -780)
+direction = -1
+
+[node name="Rock3" parent="Level/Enemies" instance=ExtResource("15_rock")]
+position = Vector2(260, -1200)
+direction = 1
+
+[node name="Rock4" parent="Level/Enemies" instance=ExtResource("15_rock")]
+position = Vector2(140, -1620)
+direction = 1
+
+[node name="Checkpoints" type="Node2D" parent="Level"]
+
+[node name="Checkpoint1" parent="Level/Checkpoints" instance=ExtResource("14_chk")]
+position = Vector2(260, -1040)
+scale = Vector2(4, 1)
+
+[node name="Checkpoint2" parent="Level/Checkpoints" instance=ExtResource("14_chk")]
+position = Vector2(500, -1040)
+scale = Vector2(4, 1)
+
+[node name="TopFloor" type="StaticBody2D" parent="Level"]
+position = Vector2(456, -2100)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/TopFloor"]
+texture_repeat = 2
+texture = ExtResource("7_brick")
+region_enabled = true
+region_rect = Rect2(-120, -12, 240, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/TopFloor"]
+shape = SubResource("s_floorT")
+
+[node name="Top" type="Node2D" parent="Level"]
+
+[node name="Rainha" parent="Level/Top" instance=ExtResource("9_rainha")]
+position = Vector2(456, -2300)
+
+[node name="Mestre" parent="Level/Top" instance=ExtResource("10_mestre")]
+position = Vector2(536, -2138)
+
+[node name="TopTrigger" type="Area2D" parent="Level/Top"]
+collision_layer = 0
+collision_mask = 2
+position = Vector2(456, -2120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Top/TopTrigger"]
+shape = SubResource("s_trigger")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, -40)
+jump_velocity = -460.0
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Victory" parent="." instance=ExtResource("4_victory")]
+
+[node name="GameOver" parent="." instance=ExtResource("5_gameover")]

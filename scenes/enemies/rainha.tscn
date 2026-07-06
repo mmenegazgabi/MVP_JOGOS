@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://brainha000001"]
+
+[ext_resource type="Script" path="res://scenes/enemies/rainha.gd" id="1_rainha"]
+[ext_resource type="Texture2D" uid="uid://crainhatex001" path="res://assets/npcs/rainha.png" id="2_rainha_tex"]
+
+[node name="Rainha" type="Node2D"]
+script = ExtResource("1_rainha")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_rainha_tex")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(0, 34)
+
+[node name="ThrowTimer" type="Timer" parent="."]

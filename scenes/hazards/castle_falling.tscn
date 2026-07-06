@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bcastlefall01"]
+
+[ext_resource type="Script" path="res://scenes/hazards/falling_platform.gd" id="1_fall"]
+[ext_resource type="Texture2D" uid="uid://ccastlecrk01" path="res://assets/tiles/castle_crack.png" id="2_crack"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fall"]
+size = Vector2(88, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detect"]
+size = Vector2(88, 8)
+
+[node name="CastleFalling" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_fall")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_crack")
+region_enabled = true
+region_rect = Rect2(-44, -8, 88, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fall")
+
+[node name="DetectArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+position = Vector2(0, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea"]
+shape = SubResource("RectangleShape2D_detect")
+
+[node name="FallTimer" type="Timer" parent="."]
+one_shot = true

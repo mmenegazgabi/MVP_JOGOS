@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bheartgem0001"]
+
+[ext_resource type="Script" path="res://scenes/items/heart_gem.gd" id="1_heart"]
+[ext_resource type="Texture2D" uid="uid://cheartgem0001" path="res://assets/items/heart_gem.png" id="2_heart_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heart"]
+size = Vector2(12, 12)
+
+[node name="HeartGem" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_heart")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_heart_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_heart")
