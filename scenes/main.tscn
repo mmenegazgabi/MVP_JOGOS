@@ -18,8 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://bspikes000001" path="res://scenes/hazards/spikes.tscn" id="16_spikes"]
 [ext_resource type="PackedScene" uid="uid://bfallplat0001" path="res://scenes/hazards/falling_platform.tscn" id="17_fall"]
 [ext_resource type="PackedScene" uid="uid://bcheckpnt0001" path="res://scenes/checkpoint.tscn" id="19_chk"]
-[ext_resource type="Script" path="res://scenes/arena_gate.gd" id="20_arena_gate"]
 [ext_resource type="Script" path="res://scripts/main.gd" id="18_main"]
+[ext_resource type="AudioStream" uid="uid://baudiolvl1music" path="res://assets/audio/level1_music.mp3" id="23_music"]
 
 [sub_resource type="RectangleShape2D" id="shape_floor1"]
 size = Vector2(1500, 40)
@@ -51,8 +51,6 @@ size = Vector2(540, 40)
 [sub_resource type="RectangleShape2D" id="shape_floor5"]
 size = Vector2(2000, 40)
 
-[sub_resource type="RectangleShape2D" id="shape_gate"]
-size = Vector2(40, 200)
 
 [sub_resource type="RectangleShape2D" id="shape_floorG"]
 size = Vector2(1300, 40)
@@ -62,6 +60,11 @@ size = Vector2(200, 40)
 
 [node name="Main" type="Node2D" unique_id=1758194219]
 script = ExtResource("18_main")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_music")
+volume_db = -6.0
+autoplay = true
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1727275494]
 z_index = -10
@@ -589,23 +592,6 @@ position = Vector2(13650, 321)
 
 [node name="HSquirrel3" parent="Level1/BossArena/Horde" unique_id=500000046 instance=ExtResource("9_squirrel")]
 position = Vector2(13850, 320)
-
-[node name="Gate" type="StaticBody2D" parent="Level1/BossArena" unique_id=500000030]
-position = Vector2(14000, 220)
-collision_layer = 1
-collision_mask = 0
-script = ExtResource("20_arena_gate")
-horde_path = NodePath("../Horde")
-
-[node name="Sprite" type="ColorRect" parent="Level1/BossArena/Gate" unique_id=500000031]
-offset_left = -20.0
-offset_top = -100.0
-offset_right = 20.0
-offset_bottom = 100.0
-color = Color(0.6, 0.3, 0.8, 0.5)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level1/BossArena/Gate" unique_id=500000032]
-shape = SubResource("shape_gate")
 
 [node name="Atchim" parent="Level1" unique_id=1221816497 instance=ExtResource("21_atchim")]
 position = Vector2(14080, 294)

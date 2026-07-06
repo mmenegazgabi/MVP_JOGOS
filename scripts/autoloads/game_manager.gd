@@ -18,6 +18,9 @@ var active_power_up: PowerUpType = PowerUpType.NONE
 var power_up_time_left: float = 0.0
 var checkpoint_position: Vector2 = Vector2.ZERO
 var has_checkpoint: bool = false
+## Quando true, o menu principal abre direto na selecao de fases (usado ao
+## terminar uma fase pela tela de vitoria).
+var show_levels_on_menu: bool = false
 
 func _process(delta: float) -> void:
 	if active_power_up != PowerUpType.NONE:
@@ -39,10 +42,6 @@ func take_damage(amount: int) -> void:
 	health_changed.emit(current_health)
 	if current_health <= 0:
 		game_over_triggered.emit()
-
-func heal(amount: int) -> void:
-	current_health = min(current_health + amount, MAX_HEALTH)
-	health_changed.emit(current_health)
 
 ## Vida extra: aumenta a vida podendo ULTRAPASSAR o maximo (coracao extra).
 func gain_life(amount: int = 1) -> void:
@@ -75,6 +74,13 @@ func reset() -> void:
 
 func trigger_victory() -> void:
 	victory_triggered.emit()
+
+## Morte instantanea (queda / ficar pra tras no auto-scroll da Fase 3):
+## zera a vida e dispara o game over, ignorando invencibilidade.
+func kill() -> void:
+	current_health = 0
+	health_changed.emit(current_health)
+	game_over_triggered.emit()
 
 func set_checkpoint(pos: Vector2) -> void:
 	checkpoint_position = pos

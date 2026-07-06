@@ -17,4 +17,6 @@ func _on_victory() -> void:
 func _on_continue() -> void:
 	get_tree().paused = false
 	GameManager.reset()
-	get_tree().reload_current_scene()
+	# ao terminar a fase, volta pra tela de selecao de fases
+	GameManager.show_levels_on_menu = true
+	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")

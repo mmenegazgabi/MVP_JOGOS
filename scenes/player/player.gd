@@ -2,8 +2,12 @@ extends CharacterBody2D
 
 const SPEED: float = 200.0
 const CROUCH_SPEED: float = 80.0
-const JUMP_VELOCITY: float = -400.0
 const GRAVITY: float = 980.0
+
+## Forca do pulo (negativo = pra cima). E @export pra cada fase poder ajustar:
+## as fases 1 e 2 usam o padrao (-400); a Fase 3 (escalada) usa um pulo maior
+## pra permitir plataformas mais espacadas.
+@export var jump_velocity: float = -400.0
 const BODY_SCALE_Y: float = 0.6
 const PROJECTILE_SCENE: PackedScene = preload("res://scenes/projectiles/projectile.tscn")
 
@@ -34,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	_update_crouch_state()
 
 	if Input.is_action_just_pressed("jump") and is_on_floor() and not is_crouching:
-		velocity.y = JUMP_VELOCITY
+		velocity.y = jump_velocity
 
 	var direction: float = Input.get_axis("move_left", "move_right")
 	var current_speed: float = CROUCH_SPEED if is_crouching else SPEED

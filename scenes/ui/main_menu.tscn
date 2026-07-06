@@ -42,34 +42,74 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 8
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
 text = "Branca de Neve"
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 32
 
 [node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
 text = "As Sete Missoes"
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(0.96, 0.9, 0.68, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 18
 
 [node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 24)
+custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
 
-[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="MenuPanel" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer/MenuPanel"]
 custom_minimum_size = Vector2(220, 50)
 layout_mode = 2
 text = "Jogar"
 theme_override_font_sizes/font_size = 26
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer"]
-custom_minimum_size = Vector2(220, 40)
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer/MenuPanel"]
+custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
 text = "Sair"
 theme_override_font_sizes/font_size = 18
+
+[node name="LevelPanel" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LevelLabel" type="Label" parent="CenterContainer/VBoxContainer/LevelPanel"]
+layout_mode = 2
+text = "Escolha a fase"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="Fase1Button" type="Button" parent="CenterContainer/VBoxContainer/LevelPanel"]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+text = "Fase 1 - Floresta"
+theme_override_font_sizes/font_size = 18
+
+[node name="Fase2Button" type="Button" parent="CenterContainer/VBoxContainer/LevelPanel"]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+text = "Fase 2 - Entrada da Mina"
+theme_override_font_sizes/font_size = 18
+
+[node name="Fase3Button" type="Button" parent="CenterContainer/VBoxContainer/LevelPanel"]
+custom_minimum_size = Vector2(260, 34)
+layout_mode = 2
+text = "Fase 3 - Castelo da Rainha"
+theme_override_font_sizes/font_size = 18
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer/LevelPanel"]
+custom_minimum_size = Vector2(260, 30)
+layout_mode = 2
+text = "Voltar"
+theme_override_font_sizes/font_size = 16
